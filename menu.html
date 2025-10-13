@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa de Pino — Полное меню</title>
+    <meta name="description" content="Полное меню кафе Casa de Pino: закуски, горячее, паста, десерты и напитки.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; color: #333; padding-top: 80px; background-color: #f7f3ee; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+
+        /* Хедер как на главной */
+        .header { position: fixed; top: 0; left: 0; width: 100%; background:#f7f3ee; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; }
+        .header_inner { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
+        .logo a { display:block; }
+        .logo img { height: 50px; width:auto; }
+        .nav_list { display:flex; list-style:none; }
+        .nav_list li { margin-left:30px; }
+        .nav_list a { text-decoration:none; color:#333; font-weight:500; transition: color .3s ease; }
+        .nav_list a:hover { color:#e67e22; }
+
+        .page-hero { padding-top:40px; padding-bottom:20px; }
+        section { scroll-margin-top: 100px; }
+        .page-hero h1 { font-size:32px; }
+        .subtitle { margin-top:8px; color:#666; }
+
+        /* Информ-плашка под заголовками разделов */
+        .info-note { 
+            background: #fff8f0; 
+            border: 1px solid #ffd9b3; 
+            color: #8a5a26; 
+            border-radius: 10px; 
+            padding: 14px 16px; 
+            margin: 10px 0 18px; 
+            font-size: 16px; 
+            line-height: 1.6; 
+        }
+        /* Доп. ингредиенты: компактный список с ценами */
+        .extras { background:#efe7df; border:1px solid #e0d7cd; border-radius:10px; padding:14px 16px; margin-top:16px; }
+        .extras_title { font-weight:700; margin-bottom:10px; color:#333; }
+        .extras_list { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px 16px; font-size:14px; color:#444; }
+        .extras_item { display:flex; justify-content:space-between; gap:8px; }
+        .extras_item span { white-space:nowrap; color:#e67e22; font-weight:600; }
+        @media (max-width: 640px) { .extras_list { grid-template-columns: 1fr; } }
+
+        .menu { padding: 30px 0 60px; }
+        .section { margin-top: 56px; }
+        .section h2 { font-size:34px; margin-bottom:12px; color:#222; font-weight:700; letter-spacing:0.2px; }
+        .section h2::after { content:""; display:block; width:64px; height:4px; background:#e67e22; border-radius:2px; margin-top:8px; }
+        .grid { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:20px; }
+        @media (max-width: 1024px) {
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        .card { background:#fff; border:1px solid #eee; border-radius:12px; overflow:hidden; box-shadow: 0 5px 15px rgba(0,0,0,.05); }
+        .card .img { height:160px; background:#f2f2f2; overflow:hidden; }
+        .card .img img { width:100%; height:100%; object-fit:cover; display:block; }
+        .card .content { padding:14px; }
+        .card .row { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+        .card h3 { font-size:18px; margin:0; }
+        .price { color:#e67e22; font-weight:700; }
+        .desc { color:#666; font-size:14px; line-height:1.5; }
+
+        footer { background:#345e38; color:#ecf0f1; padding:16px 0; }
+        footer .bottom { text-align:center; opacity:.9; font-size:14px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header_inner">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="Casa de Pino - семейное кафе">
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav_list">
+                        <li><a href="index.html#main">Главная</a></li>
+                        <li><a href="menu.html">Меню</a></li>
+                        <li><a href="index.html#catering">Кейтеринг</a></li>
+                        <li><a href="index.html#booking">Бронирование</a></li>
+                        <li><a href="index.html#contacts">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container page-hero">
+        <h1>Меню</h1>
+        <p class="subtitle">Все позиции нашего меню в одном месте.</p>
+    </div>
+
+    <main class="menu">
+        <div class="container">
+
+            <section class="section" id="breakfast">
+                <h2>Завтраки</h2>
+                <div class="grid">
+
+                    <div class="card">
+                        <div class="img"></div>
+                        <div class="content">
+                            <div class="row"><h3>Овсяная каша с печёным яблоком и мёдом</h3><span class="price">440 ₽</span></div>
+                            <p class="desc">Овсяные хлопья, сваренные на молоке, с мёдом, кусочками печёного яблока и сливочным маслом</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/kasha_pshenichnaya.jpeg" alt="Пшённая каша с тыквой и имбирём"></div>
+                        <div class="content">
+                            <div class="row"><h3>Пшённая каша с тыквой и имбирём</h3><span class="price">480 ₽</span></div>
+                            <p class="desc">Пшённая каша, тыква и имбирь</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/kasha_grech.jpg" alt="Гречневая каша с грибами"></div>
+                        <div class="content">
+                            <div class="row"><h3>Гречневая каша с грибами</h3><span class="price">520 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/syrniki.jpeg" alt="Сырники со сметаной и ягодным топпингом"></div>
+                        <div class="content">
+                            <div class="row"><h3>Сырники со сметаной и ягодным топпингом</h3><span class="price">540 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/eggs.jpeg" alt="Глазунья / скрамбл"></div>
+                        <div class="content">
+                            <div class="row"><h3>Глазунья / скрамбл</h3><span class="price">280 ₽</span></div>
+                            <p class="desc">2 яйца</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/krok-madam.jpeg" alt="Крок-мадам"></div>
+                        <div class="content">
+                            <div class="row"><h3>Крок-мадам</h3><span class="price">540 ₽</span></div>
+                            <p class="desc">Классический французский завтрак - Сочная ветчина, тянущийся сыр чеддер и моцарелла, сливочный соус и яйцо - и всё это на мягкой булочке бриошь</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="extras">
+                     <div class="extras_title">Доп. ингредиенты на выбор</div>
+                     <div class="extras_list">
+                         <div class="extras_item"><div>Яйцо (1 шт.)</div><span>+90 ₽</span></div>
+                         <div class="extras_item"><div>Помидоры</div><span>+80 ₽</span></div>
+                         <div class="extras_item"><div>Лосось</div><span>+310 ₽</span></div>
+                         <div class="extras_item"><div>Ростбиф</div><span>+280 ₽</span></div>
+                         <div class="extras_item"><div>Сыр</div><span>+80 ₽</span></div>
+                         <div class="extras_item"><div>Бекон</div><span>+150 ₽</span></div>
+                         <div class="extras_item"><div>Сосиска</div><span>+150 ₽</span></div>
+                         <div class="extras_item"><div>Грибы</div><span>+120 ₽</span></div>
+                     </div>
+                 </div>
+            </section>
+
+
+            <section class="section" id="starters">
+                <h2>Закуски и салаты</h2>
+                <div class="grid">
+
+                    <div class="card">
+                        <div class="img"><img src="" alt="Тост с лососем"></div>
+                        <div class="content">
+                            <div class="row"><h3>Тост с лососем</h3><span class="price">690 ₽</span></div>
+                            <p class="desc">Тост с лососем, сливочным соусом, томатами, листьями салата и огурцом</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="" alt="Тост с ростбифом"></div>
+                        <div class="content">
+                            <div class="row"><h3>Тост с ростбифом</h3><span class="price">640 ₽</span></div>
+                            <p class="desc">Тост с ростбифом, руколой, вялеными томатами, каперсами и соусом</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="" alt="Тост-цезарь"></div>
+                        <div class="content">
+                            <div class="row"><h3>Тост-цезарь</h3><span class="price">540 ₽</span></div>
+                            <p class="desc">Тост с курицей, томатами, листьями салата, пармезаном и соусом "Цезарь"</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/salad_potato.jpeg" alt="Салат с лососем и печёным картофелем"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат с лососем и печёным картофелем</h3><span class="price">760 ₽</span></div>
+                            <p class="desc">Лосось, печёный картофель, огурец, красный лук и соус</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/nisuaz.jpeg" alt="Салат Нисуаз"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат "Нисуаз"</h3><span class="price">780 ₽</span></div>
+                            <p class="desc">Тунец, листья салата, картофель, яйцо, оливки, стручковая фасоль, помидор и соус</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Салат Цезарь с креветкой"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат "Цезарь" с креветкой</h3><span class="price">750 ₽</span></div>
+                            <p class="desc">Листья салата, креветки, помидоры черри, яйцо перепелиное, пармезан, домашние сухари, соус "Цезарь"</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Салат Цезарь с лососем"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат "Цезарь" с лососем</h3><span class="price">780 ₽</span></div>
+                            <p class="desc">Листья салата, лосось, помидоры черри, яйцо перепелиное, пармезан, домашние сухари, соус "Цезарь"</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Салат Цезарь с курицей"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат "Цезарь" с курицей</h3><span class="price">680 ₽</span></div>
+                            <p class="desc">Классический салат "Цезарь" - листья салата, курица, помидоры черри, яйцо перепелиное, пармезан, домашние сухари, соус "Цезарь"</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/greek.jpeg" alt="Салат Греческий"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат "Греческий"</h3><span class="price">580 ₽</span></div>
+                            <p class="desc">Классический салат "Цезарь" - листья салата, курица, помидоры черри, яйцо перепелиное, пармезан, домашние сухари, соус "Цезарь"</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/salad_rostbeef.jpeg" alt="Салат с Ростбифом"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат с ростбифом</h3><span class="price">780 ₽</span></div>
+                            <p class="desc">ростбиф, картофель, помидоры, красный лук, пармезан, соус бальзамик, листья салата, яйцо перепелиное</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Вителло тоннато"></div>
+                        <div class="content">
+                            <div class="row"><h3>Вителло тоннато</h3><span class="price">670 ₽</span></div>
+                            <p class="desc">ростбиф, соус на основе тунца, рукола, каперсы, вяленые томаты</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Хрустящий баклажан"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат "Хрустящий баклажан"</h3><span class="price">780 ₽</span></div>
+                            <p class="desc">баклажаны, помидоры черри, моцарелла, соус сладкий, чили, рукола</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Салат Pino"></div>
+                        <div class="content">
+                            <div class="row"><h3>Салат "Pino"</h3><span class="price">780 ₽</span></div>
+                            <p class="desc">салат из огурцов в пикантном маринаде</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+                <section class="section" id="soups">
+                    <h2>Супы</h2>
+                    <div class="grid">
+    
+                        <div class="card">
+                            <div class="img"><img src="images/soup_chechevichni.jpeg" alt="Суп чечевичный"></div>
+                            <div class="content">
+                                <div class="row"><h3>Суп чечевичный</h3><span class="price">480 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/soup_mushrooms.jpeg" alt="Суп из белых грибов"></div>
+                            <div class="content">
+                                <div class="row"><h3>Суп из белых грибов</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="" alt="Суп лапша"></div>
+                            <div class="content">
+                                <div class="row"><h3>Суп лапша на курином бульоне</h3><span class="price">650 ₽</span></div>
+                                <p class="desc">"</p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/borsch.jpeg" alt="Борщ с уткой"></div>
+                            <div class="content">
+                                <div class="row"><h3>Борщ с уткой</h3><span class="price">580 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/soup_pumpkin.jpeg" alt="Суп тыквенный"></div>
+                            <div class="content">
+                                <div class="row"><h3>Суп тыквенный</h3><span class="price">520 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/.jpeg" alt="Солянка"></div>
+                            <div class="content">
+                                <div class="row"><h3>Солянка</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+
+            <section class="section" id="mains">
+                <h2>Горячие блюда</h2>
+                <div class="grid">
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Бифштекс с яйцом"></div>
+                        <div class="content">
+                            <div class="row"><h3>Бифштекс с яйцом</h3><span class="price">650 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Котлеты рыбные"></div>
+                        <div class="content">
+                            <div class="row"><h3>Котлеты рыбные </h3><span class="price">560 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/kotlety_kur.jpeg" alt="Котлеты куриные"></div>
+                        <div class="content">
+                            <div class="row"><h3>Котлеты куриные</h3><span class="price">480 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Бефстроганов"></div>
+                        <div class="content">
+                            <div class="row"><h3>Бефстроганов с картофельным пюре</h3><span class="price">830 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/file_indeyki.jpeg" alt="Филе индейки"></div>
+                        <div class="content">
+                            <div class="row"><h3>Филе индейки с соусом из белых грибов</h3><span class="price">810 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Цыпленок на гриле"></div>
+                        <div class="content">
+                            <div class="row"><h3>Цыпленок на гриле с соусом сацебели</h3><span class="price">980 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Курица в соусе карри"></div>
+                        <div class="content">
+                            <div class="row"><h3>Курица в соусе карри с рисом басмати</h3><span class="price">750 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section" id="mains">
+                <h2>Гарниры</h2>
+                <div class="grid">
+
+                    <div class="card">
+                        <div class="img"><img src="images/baked_potato.jpeg" alt="Картофель из печи"></div>
+                        <div class="content">
+                            <div class="row"><h3>Картофель из печи с сыром, сметаной и соленым огурцом</h3><span class="price">420 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/smashed_potato.jpeg" alt="Картофельное пюре"></div>
+                        <div class="content">
+                            <div class="row"><h3>Картофельное пюре</h3><span class="price">310 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Картофель фри"></div>
+                        <div class="content">
+                            <div class="row"><h3>Картофель фри</h3><span class="price">280 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/rise.jpeg" alt="Рис басмати"></div>
+                        <div class="content">
+                            <div class="row"><h3>Рис басмати</h3><span class="price">280 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/sparga.jpeg" alt="Спаржа"></div>
+                        <div class="content">
+                            <div class="row"><h3>Спаржа с соусом бальзамик</h3><span class="price">380 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/spagetti.jpeg" alt="Спагетти"></div>
+                        <div class="content">
+                            <div class="row"><h3>Спагетти</h3><span class="price">290 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="img"><img src="images/.jpeg" alt="Овощи на гриле"></div>
+                        <div class="content">
+                            <div class="row"><h3>Овощи на гриле</h3><span class="price">480 ₽</span></div>
+                            <p class="desc"></p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+                <section class="section" id="pasta_risotto">
+                    <h2>Паста и ризотто</h2>
+                    <div class="info-note">Виды пасты на выбор: спагетти, фетучини, фарфалле. Укажите при заказе.</div>
+                    <div class="grid">
+    
+                        <div class="card">
+                            <div class="img"><img src="images/.jpeg" alt="Спагетти Арабьата"></div>
+                            <div class="content">
+                                <div class="row"><h3>Спагетти "Арабьата"</h3><span class="price">550 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/bolognese.jpeg" alt="Спагетти Болоньезе"></div>
+                            <div class="content">
+                                <div class="row"><h3>Спагетти "Болоньезе"</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/karbonara.jpeg" alt="Спагетти Карбонара"></div>
+                            <div class="content">
+                                <div class="row"><h3>Спагетти "Карбонара"</h3><span class="price">650 ₽</span></div>
+                                <p class="desc">Спагетти с нежным соусом из бекона, сыра пармезан и желтка.</p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/farfale.jpeg" alt="Фарфалле Альфредо"></div>
+                            <div class="content">
+                                <div class="row"><h3>Фарфалле "Альфредо"</h3><span class="price">520 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/.jpeg" alt="Птитим с песто"></div>
+                            <div class="content">
+                                <div class="row"><h3>Птитим с песто и баклажанами</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img"><img src="images/spagetti_seafood.jpeg" alt="Спагетти с морепродуктами"></div>
+                            <div class="content">
+                                <div class="row"><h3>Спагетти с морепродуктами</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img"><img src="images/fettucini.jpeg" alt="Фетучини с креветками и лососем"></div>
+                            <div class="content">
+                                <div class="row"><h3>Фетучини с креветками и лососем</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img"><img src="images/risotto_shrooms.jpeg" alt="Ризотто с белыми грибами"></div>
+                            <div class="content">
+                                <div class="row"><h3>Ризотто с белыми грибами</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img"><img src="images/risotto_seafood.jpeg" alt="Ризотто с морепродуктами"></div>
+                            <div class="content">
+                                <div class="row"><h3>Ризотто с морепродуктами</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="section" id="pizza">
+                    <h2>Пицца</h2>
+                    <div class="grid">
+    
+                        <div class="card">
+                            <div class="img"><img src="images/4cheese.jpeg" alt="4 сыра"></div>
+                            <div class="content">
+                                <div class="row"><h3>4 сыра</h3><span class="price">550 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/pepperoni.jpeg" alt="Пепперони"></div>
+                            <div class="content">
+                                <div class="row"><h3>Пепперони</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/.jpeg" alt="Маргарита"></div>
+                            <div class="content">
+                                <div class="row"><h3>Маргарита"</h3><span class="price">650 ₽</span></div>
+                                <p class="desc">"</p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/vetchina_gribi.jpeg" alt="Ветчина и грибы"></div>
+                            <div class="content">
+                                <div class="row"><h3>Ветчина и грибы</h3><span class="price">520 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+    
+                        <div class="card">
+                            <div class="img"><img src="images/rostbeef_ruk.jpeg" alt="Ростбиф и рукола"></div>
+                            <div class="content">
+                                <div class="row"><h3>Ростбиф и рукола</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img"><img src="images/.jpeg" alt="Мясная"></div>
+                            <div class="content">
+                                <div class="row"><h3>Мясная</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img"><img src="images/chicken_bb.jpeg" alt="Курица барбекю"></div>
+                            <div class="content">
+                                <div class="row"><h3>Курица барбекю</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img"><img src="images/hawai.jpeg" alt="Гавайская"></div>
+                            <div class="content">
+                                <div class="row"><h3>Гавайская</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="img"><img src="images/bolognese_pizza.jpeg" alt="Болоньезе"></div>
+                            <div class="content">
+                                <div class="row"><h3>Болоньезе</h3><span class="price">760 ₽</span></div>
+                                <p class="desc"></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container bottom">
+            <p>&copy; 2025 Casa de Pino. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+

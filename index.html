@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Casa de Pino - семейное кафе </title>
+        <meta name="description" content="Casa de Pino - кафе с широким ассортиментом блюд. Широкий выбор завтраков, обедов и десертов. Быстрая доставка и приятная атмосфера.">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+        
+        <!-- Наши стили -->
+        <style>
+            /* Это общие стили для всей страницы */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                font-family: 'Roboto', sans-serif;
+                padding-top: 80px; /* ОБЯЗАТЕЛЬНО! Чтобы контент не прятался под шапкой */
+                background-color: #f7f3ee; /* мягкий бежевый фон */
+            }
+            
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 15px;
+            }
+            
+            /* Стили для шапки */
+            .header {
+                position: fixed; 
+                top: 0;         /* Прижимаем к верхнему краю */
+                left: 0;        /* Прижимаем к левому краю */
+                width: 100%;    /* Растягиваем на всю ширину */
+                background-color: #f7f3ee; /* бежевый фон шапки */
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Легкая тень для эффекта "парящей" шапки */
+                z-index: 1000;  /* Чтобы шапка была поверх всех элементов */
+            }
+            
+            .header_inner {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 0;
+            }
+            
+            .logo h1 {
+                color: #333; /* Цвет названия кафе */
+                font-size: 24px;
+            }
+            
+            /* Стили для навигации */
+            .nav_list {
+                display: flex;
+                list-style: none;
+            }
+            
+            .nav_list li { 
+                margin-left: 30px;
+            }
+            
+            .nav_list a {
+                text-decoration: none;
+                color: #333;
+                font-weight: 500;
+                transition: color 0.3s ease;
+            }
+            
+            .nav_list a:hover {
+                color: #e67e22; /* Цвет при наведении  */
+            }
+            
+            /* Стили для героя (первая панель-обложка) */
+            .hero {
+                position: relative;
+                height: calc(100vh - 80px); /* минус высота фиксированной шапки */
+                min-height: 520px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #fff;
+                overflow: hidden;
+            }
+            .hero::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: url('images/bg.jpg');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                filter: brightness(0.7);
+            }
+            .hero::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.55) 100%);
+            }
+            .hero_content {
+                position: relative;
+                text-align: center;
+            }
+            .hero_title {
+                font-size: 48px;
+                line-height: 1.15;
+                font-weight: 700;
+                margin-bottom: 12px;
+                text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+            }
+            .hero_subtitle {
+                font-size: 18px;
+                opacity: 0.95;
+                text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+            }
+            .logo a {
+                display: block; /* Чтобы ссылка вела себя как блок */
+            }
+
+            .logo img {
+                max-height: 50px;  /* Начни с этого значения */
+                width: auto;
+            }
+            .menu {
+                padding: 80px 0;
+                background-color: #f9f9f9; /* Светлый фон для всей секции */
+            }
+
+            .menu h2 {
+                text-align: center;
+                margin-bottom: 50px;
+                font-size: 36px;
+            }
+
+            .menu-items {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Волшебная строка! */
+                gap: 30px; /* Расстояние между карточками */
+            }
+
+            .menu-item {
+                background: #fff; /* Белый фон карточки */
+                border-radius: 12px; /* Скругленные углы */
+                overflow: hidden; /* Обрезаем всё, что вылезает за углы */
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Легкая тень */
+                transition: transform 0.3s ease, box-shadow 0.3s ease; /* Плавные анимации */
+            }
+
+            .menu-item:hover {
+                transform: translateY(-5px); /* Эффект поднятия при наведении */
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Усиленная тень при наведении */
+            }
+
+            .menu-item-img {
+                height: 200px; /* Фиксированная высота для изображения */
+                overflow: hidden;
+            }
+
+            .menu-item-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover; /* Картинка заполняет область без искажений */
+                transition: transform 0.5s ease;
+            }
+
+            .menu-item:hover .menu-item-img img {
+                transform: scale(1.05); /* Легкое увеличение картинки при наведении */
+            }
+
+            .menu-item-content {
+                padding: 20px;
+            }
+
+            .menu-item-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 12px;
+            }
+
+            .menu-item-header h3 {
+                margin: 0;
+                font-size: 18px;
+                color: #333;
+            }
+
+            .price {
+                font-weight: bold;
+                color: #e67e22; /* Оранжевый цвет для цены */
+                font-size: 20px;
+            }
+
+            .description {
+                color: #666;
+                line-height: 1.5;
+                margin: 0;
+            }
+            
+            /* Кнопка перехода к полному меню */
+            .menu-actions {
+                display: flex;
+                justify-content: center;
+                margin-top: 30px;
+            }
+            
+            .menu-more {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                color: #e67e22;
+                font-weight: 700;
+                font-size: 18px;
+                padding: 14px 22px;
+                border: 2px solid #e67e22;
+                border-radius: 10px;
+                transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+            }
+            
+            .menu-more:hover {
+                color: #fff;
+                background-color: #e67e22;
+                border-color: #e67e22;
+                transform: translateY(-1px);
+            }
+            
+            /* Стили для секции контактов */
+            .contacts {
+                padding: 80px 0;
+                background-color: #f8f9fa;
+            }
+            
+            .contacts h2 {
+                text-align: center;
+                margin-bottom: 50px;
+                color: #333;
+                font-size: 36px;
+            }
+            
+            .contacts_content {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+                align-items: start;
+            }
+            
+            .contact_info h3 {
+                color: #e67e22;
+                margin-bottom: 20px;
+                font-size: 24px;
+            }
+            
+            .contact_item {
+                margin-bottom: 20px;
+                display: flex;
+                align-items: center;
+            }
+            
+            .contact_item strong {
+                color: #333;
+                margin-right: 10px;
+                min-width: 100px;
+            }
+            
+            .contact_item a {
+                color: #e67e22;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+            
+            .contact_item a:hover {
+                color: #d35400;
+            }
+            
+            .work_hours {
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .work_hours div {
+                margin-bottom: 5px;
+            }
+            
+            .map_placeholder {
+                background-color: #ddd;
+                height: 300px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #666;
+                border-radius: 8px;
+            }
+            
+            /* Стили для подвала */
+            .footer {
+                background-color: #345e38;
+                color: #ecf0f1;
+                padding: 32px 0 20px;
+            }
+            
+            .footer_content {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+                gap: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .footer_section h3 {
+                color: #e67e22;
+                margin-bottom: 12px;
+                font-size: 20px;
+            }
+            
+            .footer_section p,
+            .footer_section a {
+                color: #bdc3c7;
+                text-decoration: none;
+                line-height: 1.6;
+                margin-bottom: 10px;
+                display: block;
+            }
+            
+            .footer_section a:hover {
+                color: #e67e22;
+                transition: color 0.3s ease;
+            }
+            
+            .social_links {
+                display: flex;
+                gap: 12px;
+                margin-top: 10px;
+            }
+            
+            .social_links a {
+                display: inline-block;
+                width: 40px;
+                height: 40px;
+                background-color: #2d4a30;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background-color 0.3s ease;
+            }
+            
+            .social_links a:hover {
+                background-color: #e67e22;
+            }
+            
+            .footer_bottom {
+                border-top: 1px solid #233426;
+                padding-top: 16px;
+                text-align: center;
+                color: #95a5a6;
+            }
+            
+            .footer_bottom p {
+                margin: 0;
+            }
+
+            /* Отступ при прокрутке к якорям с учетом фиксированной шапки */
+            section { scroll-margin-top: 100px; }
+
+        </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header_inner">
+                <div class="logo">
+                    <a href="index.html"> <!-- Ссылка на главную страницу -->
+                        <img src="images/logo.png" alt="Casa de Pino - семейное кафе">
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav_list">
+                        <li><a href="#main">Главная</a></li>
+                        <li><a href="menu.html">Меню</a></li>
+                        <li><a href="#catering">Кейтеринг</a></li>
+                        <li><a href="#booking">Бронирование</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="main" class="hero">
+            <div class="container">
+                <div class="hero_content">
+                    <h1 class="hero_title">Casa de Pino — вкус, который объединяет</h1>
+                    <p class="hero_subtitle">Пицца из печи, авторская паста и кофе из арабики — каждый день</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Зеленый баннер между обложкой и меню -->
+        <section class="promo_banner" style="background-color:#345e38; color:#ecf0f1;">
+            <div class="container" style="padding:48px 15px; text-align:center;">
+                <p style="margin:0; font-size:22px; line-height:1.75; font-weight:500;">
+                    Наше кафе - это островок спокойствия и
+гастрономического удовольствия в сердце
+города. Звуки приятной музыки, уютный
+интерьер и ароматы свежеприготовленных блюд
+европейской кухни создают неповторимую
+атмосферу. Здесь хорошо и в одиночестве с
+книгой, и в шумной компании друзей, и за
+семейным обедом, где каждое блюдо становится
+темой для разговора.
+                </p>
+            </div>
+        </section>
+
+        <!-- Мини-галерея 2x2 -->
+        <section class="gallery" style="padding: 30px 0; background:#f9f9f9;">
+            <div class="container">
+                <div class="gallery_grid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                    <div class="gallery_item" style="position:relative; width:100%; aspect-ratio: 1 / 1; overflow:hidden; border-radius:12px; background:#ddd;">
+                        <img src="images/photo1.jpeg" alt="Фото кафе 1" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    </div>
+                    <div class="gallery_item" style="position:relative; width:100%; aspect-ratio: 1 / 1; overflow:hidden; border-radius:12px; background:#ddd;">
+                        <img src="images/photo2.jpeg" alt="Фото кафе 2" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    </div>
+                    <div class="gallery_item" style="position:relative; width:100%; aspect-ratio: 1 / 1; overflow:hidden; border-radius:12px; background:#ddd;">
+                        <img src="images/photo3.jpeg" alt="Фото кафе 3" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    </div>
+                    <div class="gallery_item" style="position:relative; width:100%; aspect-ratio: 1 / 1; overflow:hidden; border-radius:12px; background:#ddd;">
+                        <img src="images/photo4.jpeg" alt="Фото кафе 4" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="menu">
+            <div class="container">
+                <h2>Наше меню</h2>
+        
+                <div class="menu-items"> <!-- Обертка для всех карточек -->
+        
+                    <!-- Карточка блюда №1 -->
+                    <div class="menu-item">
+                        <div class="menu-item-img">
+                            <img src="images/greek.jpeg" alt="Бургер 'Деревенский'">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Салат "Греческий"</h3>
+                                <span class="price">450 ₽</span>
+                            </div>
+                            <p class="description"></p>
+                        </div>
+                    </div>
+                    <!-- Конец карточки -->
+        
+                    <!-- Карточка блюда №2 -->
+                    <div class="menu-item">
+                        <div class="menu-item-img">
+                            <img src="images/karbonara.jpeg" alt="Паста Карбонара">
+                        </div>
+                        <div class="menu-item-content">
+                            <div class="menu-item-header">
+                                <h3>Спагетти "Карбонара"</h3>
+                                <span class="price">520 ₽</span>
+                            </div>
+                            <p class="description">Спагетти с нежным соусом из бекона, сыра пармезан и желтка.</p>
+                        </div>
+                    </div>
+                    <!-- Конец карточки -->
+    
+        
+                </div>
+                 <div class="menu-actions">
+                     <a class="menu-more" href="menu.html" aria-label="Открыть полное меню">
+                         Полное меню
+                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                             <path d="M8 5L15 12L8 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                         </svg>
+                     </a>
+                 </div>
+            </div>
+        </section>
+
+<!-- Секция кейтеринга -->
+<section id="catering" class="catering" style="padding: 80px 0; background: linear-gradient(135deg, #f8f4e9 0%, #fff9f0 100%);">
+    <div class="container">
+        <div class="catering-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 style="font-size: 36px; color: #333; margin-bottom: 20px;">🎂 Кейтеринг и банкеты</h2>
+            <p style="font-size: 18px; color: #666; line-height: 1.6; margin-bottom: 30px;">
+                У нас Вы можете заказать кейтеринг для ваших праздников.<br>
+                Проводим банкеты, делаем дестерты и торты на заказ.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
+                <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size: 40px; margin-bottom: 15px;">🎉</div>
+                    <h3 style="color: #333; margin-bottom: 10px;">Банкеты</h3>
+                    <p style="color: #666; font-size: 14px;">Организуем праздники любого масштаба</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size: 40px; margin-bottom: 15px;">🍰</div>
+                    <h3 style="color: #333; margin-bottom: 10px;">Торты</h3>
+                    <p style="color: #666; font-size: 14px;">Авторские торты на заказ</p>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size: 40px; margin-bottom: 15px;">🎁</div>
+                    <h3 style="color: #333; margin-bottom: 10px;">Десерты</h3>
+                    <p style="color: #666; font-size: 14px;">Широкий выбор сладостей</p>
+                </div>
+            </div>
+            
+            <button style="background: #e67e22; color: white; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; margin-top: 30px; cursor: pointer;">
+                📞 Узнать подробности
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="booking" class="booking" style="padding: 60px 0;">
+    <div class="container">
+        <h2 style="text-align:center; font-size: 36px; margin-bottom: 26px; color:#333;">Забронировать столик</h2>
+        <p style="text-align:center; color:#666; margin-bottom: 28px;">Заполните форму или просто позвоните нам!</p>
+        
+        <div style="max-width: 760px; margin: 0 auto; background:#fff; border:1px solid #eae7e2; border-radius:12px; padding:40px; box-shadow:0 5px 15px rgba(0,0,0,.05); text-align:center;">
+            
+            <!-- Простые кнопки -->
+            <div style="display: grid; gap: 20px; max-width: 300px; margin: 0 auto;">
+                <!-- Позвонить -->
+                <a href="tel:+79991234567" style="display: block; background: #25D366; color: white; text-decoration: none; padding: 15px; border-radius: 10px; font-weight: bold;">
+                    📞 Позвонить нам
+                </a>
+                
+                <!-- Написать в WhatsApp -->
+                <a href="https://wa.me/79991234567" style="display: block; background: #25D366; color: white; text-decoration: none; padding: 15px; border-radius: 10px; font-weight: bold;">
+                    💬 Написать в WhatsApp
+                </a>
+                
+                <!-- Написать в Telegram -->
+                <a href="https://t.me/username" style="display: block; background: #0088cc; color: white; text-decoration: none; padding: 15px; border-radius: 10px; font-weight: bold;">
+                    ✈️ Написать в Telegram
+                </a>
+            </div>
+            
+            <p style="margin-top: 30px; color: #666; font-size: 14px;">
+                Или просто сохраните наш номер: <strong>+7 (999) 123-45-67</strong>
+            </p>
+        </div>
+    </div>
+</section>
+        
+        <!-- Секция контактов -->
+        <section id="contacts" class="contacts">
+            <div class="container">
+                <h2>Контакты</h2>
+                <div class="contacts_content">
+                    <div class="contact_info">
+                        <h3>Как нас найти</h3>
+                        <div class="contact_item">
+                            <strong>Адрес:</strong>
+                            <span>Москва, Новомосковский административный округ, район Коммунарка, Севильский бульвар, 3</span>
+                        </div>
+                        <div class="contact_item">
+                            <strong>Телефон:</strong>
+                            <a href="tel:+7(999)123-45-67">+7 (999) 123-45-67</a>
+                        </div>
+                        <div class="contact_item">
+                            <strong>Email:</strong>
+                            <a href="mailto:info@casadepino.ru">info@casadepino.ru</a>
+                        </div>
+                        <div class="contact_item">
+                            <strong>Время работы:</strong>
+                            <div class="work_hours">
+                                <div>Вс-Чт: 10:00 - 22:00</div>
+                                <div>Пт-Сб: 10:00 - 23:00</div>
+                            </div>
+                        </div>
+                        <div class="contact_item">
+                            <strong>Telegramm:</strong>
+                            <a href="ССЫЛКАНАТЕЛЕГУ" target="_blank">@casadepino</a>
+                        </div>
+                    </div>
+                    <div style="position:relative;overflow:hidden;"><a href="https://yandex.ru/maps/org/casa_de_pino/214092163660/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Casa de Pino</a><a href="https://yandex.ru/maps/213/moscow/category/cafe/184106390/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:14px;">Кафе в Москве</a><iframe src="https://yandex.ru/map-widget/v1/org/casa_de_pino/214092163660/?indoorLevel=1&ll=37.445329%2C55.589203&utm_source=share&z=16" width="560" height="400" frameborder="1" allowfullscreen="true" style="position:relative;"></iframe></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer_content">
+                <!-- О кафе -->
+                <div class="footer_section">
+                    <h3>О нас</h3>
+                    <p>Casa de Pino - уютное семейное кафе с домашней атмосферой и вкусной едой. Мы готовим с любовью и используем только свежие продукты.</p>
+                    <div class="social_links">
+                        <a href="https://instagram.com/casadepino" target="_blank">📷</a>
+                        <a href="https://vk.com/casadepino" target="_blank">📘</a>
+                        <a href="https://t.me/casadepino" target="_blank">📱</a>
+                    </div>
+                </div>
+                
+                <!-- Контакты -->
+                <div class="footer_section">
+                    <h3>Контакты</h3>
+                    <p>📍 Москва, Новомосковский административный округ, район Коммунарка, Севильский бульвар, 3</p>
+                    <a href="tel:+7(999)123-45-67">📞 +7 (999) 123-45-67</a>
+                    <a href="mailto:info@casadepino.ru">✉️ info@casadepino.ru</a>
+                </div>
+                
+                <!-- Время работы -->
+                <div class="footer_section">
+                    <h3>Время работы</h3>
+                    <p>Вс-Чт: 10:00 - 22:00</p>
+                    <p>Пт-Сб: 10:00 - 23:00</p>
+                </div>
+                
+                <!-- Быстрые ссылки -->
+                <div class="footer_section">
+                    <h3>Навигация</h3>
+                    <a href="#main">Главная</a>
+                    <a href="#menu">Меню</a>
+                    <a href="#delivery">Доставка</a>
+                    <a href="#feedback">Отзывы</a>
+                    <a href="#contacts">Контакты</a>
+                </div>
+            </div>
+            
+            <div class="footer_bottom">
+                <p>&copy; 2025 Casa de Pino. Все права защищены.</p>
+            </div>
+        </div>
+</footer>
+</body>
+</html>
